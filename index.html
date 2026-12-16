@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PulseClean – RAM temizleyici</title>
+<meta name="claude:search" content="PulseClean adlı bir RAM temizleme ve bilgisayar hızlandırma uygulamasının Türkçe tanıtım sayfası. Ziyaretçi sayfadaki canlı gösterimde RAM kullanımının tek tıkla düştüğünü görür, özellikleri okur ve uygulamayı indirir. Açık renkli, sade bir yazılım ürün sitesi. Benzer adlar: RAM cleaner, memory optimizer, PC temizleyici.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f7; --surface:#ffffff; --ink:#12263a; --muted:#4d6176; --line:#d3dee8;
+  --accent:#0b8f80; --accent-ink:#ffffff; --warn:#e0663a; --track:#dbe6ee;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1a26; --surface:#15263a; --ink:#e8f0f7; --muted:#9db1c4; --line:#243a52;
+    --accent:#2fc7b3; --accent-ink:#06231f; --warn:#f08a5d; --track:#223850; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1a26; --surface:#15263a; --ink:#e8f0f7; --muted:#9db1c4; --line:#243a52;
+  --accent:#2fc7b3; --accent-ink:#06231f; --warn:#f08a5d; --track:#223850; color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 1.25rem}
+header{display:flex;justify-content:space-between;align-items:center;padding:1.25rem 0}
+.logo{font:800 1.4rem "Bricolage Grotesque",sans-serif;text-decoration:none}
+nav a{margin-left:1.4rem;text-decoration:none;color:var(--muted);font-weight:500}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:600;border:0;border-radius:999px;padding:.85rem 1.6rem;text-decoration:none;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center;padding:3.5rem 0 4.5rem}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;letter-spacing:-.02em}
+.hero p{color:var(--muted);max-width:34ch;margin:1.2rem 0 1.8rem;font-size:1.15rem}
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.6rem}
+.demo .num{font:800 4.5rem/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.03em}
+.demo .num small{font-size:1.6rem;font-weight:700;color:var(--muted)}
+.demo .state{color:var(--muted);margin:.4rem 0 1.2rem;min-height:1.6em}
+.track{height:18px;background:var(--track);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:87%;background:var(--warn);border-radius:999px;transition:width 1.6s cubic-bezier(.3,.7,.2,1),background-color 1.6s}
+.fill.ok{background:var(--accent)}
+.demo .row{display:flex;justify-content:space-between;gap:1rem;align-items:center;margin-top:1.4rem;flex-wrap:wrap}
+.demo .row span{color:var(--muted);font-size:.95rem}
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;margin-bottom:2rem;letter-spacing:-.01em}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:1rem 3rem;padding:1.3rem 0;border-bottom:1px solid var(--line)}
+.feat:last-child{border-bottom:0}
+.feat h3{font-size:1.35rem;font-weight:700}
+.feat p{margin:0;color:var(--muted)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+ol.steps li{counter-increment:s}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:2.6rem;height:2.6rem;border-radius:50%;background:var(--ink);color:var(--bg);font:700 1.2rem "Bricolage Grotesque",sans-serif;margin-bottom:.9rem}
+ol.steps h3{font-size:1.25rem;margin-bottom:.4rem}
+ol.steps p{margin:0;color:var(--muted)}
+details{border-bottom:1px solid var(--line);padding:1.1rem 0}
+summary{cursor:pointer;font-weight:600;font-size:1.1rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--accent)}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);margin:.7rem 0 0;max-width:60ch}
+.cta{background:var(--ink);color:var(--bg);border-radius:26px;padding:3rem 2rem;text-align:center;margin:1rem 0 3rem}
+.cta h2{margin-bottom:.8rem}
+.cta p{margin:0 auto 1.6rem;max-width:44ch;opacity:.85}
+footer{padding:2rem 0 2.5rem;color:var(--muted);font-size:.95rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:2rem;padding-top:1.5rem}
+  .feat{grid-template-columns:1fr}
+  ol.steps{grid-template-columns:1fr}
+  nav a:not(.btn){display:none}
+}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="logo" href="#top">PulseClean</a>
+    <nav><a href="#ozellikler">Özellikler</a><a href="#nasil">Nasıl çalışır</a><a href="#sss">Sorular</a><a class="btn" href="#indir">İndir</a></nav>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div>
+        <h1>Bilgisayarın yeniden nefes alsın.</h1>
+        <p>PulseClean, arka planda boşuna yer kaplayan RAM’i tek tıkla geri verir. Donmalar azalır, uygulamalar daha çabuk açılır.</p>
+        <a class="btn" href="#indir">Ücretsiz indir</a>
+        <a class="btn ghost" href="#nasil" style="margin-left:.5rem">Nasıl çalışır?</a>
+      </div>
+
+      <div class="demo" aria-live="polite">
+        <div class="num"><span id="pct">87</span><small>% RAM dolu</small></div>
+        <div class="state" id="state">Bilgisayarın şu an yavaşlamış olabilir.</div>
+        <div class="track" role="progressbar" aria-label="RAM kullanımı" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87" id="bar"><div class="fill" id="fill"></div></div>
+        <div class="row">
+          <button class="btn" id="clean" type="button">RAM’i temizle</button>
+          <span id="freed">Örnek gösterim</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="ozellikler">
+      <h2>Küçük uygulama, net iş.</h2>
+      <div class="feat"><h3>Tek tıkla temizlik</h3><p>Kullanmadığın uygulamaların tuttuğu belleği serbest bırakır. Ayar yapmana gerek yok.</p></div>
+      <div class="feat"><h3>Neyin yer kapladığını göster</h3><p>RAM’i en çok kullanan uygulamaları sıralı liste halinde görürsün, istediğini kapatırsın.</p></div>
+      <div class="feat"><h3>Oyun modu</h3><p>Oyun açılırken gereksiz arka plan işlerini durdurur, oyuna daha fazla bellek kalır.</p></div>
+      <div class="feat"><h3>Sistemine zarar vermez</h3><p>Windows’un çalışması için gereken süreçlere dokunmaz. Kapattığın hiçbir şey kalıcı olarak silinmez.</p></div>
+    </section>
+
+    <section id="nasil">
+      <h2>Üç adımda hazır.</h2>
+      <ol class="steps">
+        <li><h3>Kur</h3><p>Dosyayı indir, kurulum penceresindeki adımları izle.</p></li>
+        <li><h3>Aç</h3><p>PulseClean’i başlat, anlık RAM kullanımını gör.</p></li>
+        <li><h3>Temizle</h3><p>Tek tuşa bas. Boşalan bellek miktarı ekranda görünür.</p></li>
+      </ol>
+    </section>
+
+    <section id="sss">
+      <h2>Sık sorulanlar</h2>
+      <details><summary>RAM temizlemek gerçekten işe yarar mı?</summary><p>Arka planda gereksiz yer tutan uygulamalar varsa evet, özellikle az RAM’i olan bilgisayarlarda fark edilir. RAM zaten yeterince boşsa değişim küçük olur.</p></details>
+      <details><summary>Dosyalarım silinir mi?</summary><p>Hayır. PulseClean yalnızca bellekte tutulan geçici veriyi serbest bırakır, dosyalarına dokunmaz.</p></details>
+      <details><summary>Windows “bilinmeyen yayımcı” uyarısı gösteriyor, neden?</summary><p>Windows, henüz yaygın olarak indirilmemiş ya da dijital imzası olmayan uygulamalarda SmartScreen uyarısı gösterebilir. Uygulamayı yalnızca bu sayfadaki resmi bağlantıdan indirdiğinden emin ol.</p></details>
+      <details><summary>Ücretli mi?</summary><p>Hayır. PulseClean tamamen ücretsiz, üyelik ya da kredi kartı gerekmez.</p></details>
+    </section>
+
+    <div class="cta" id="indir">
+      <h2>Hemen dene.</h2>
+      <p>Kurulum bir dakika sürer. İlk temizliği birkaç saniye içinde yaparsın.</p>
+      <a class="btn" href="https://github.com/ismailsahan408-lab/pulseclean/releases/download/clean/PulseClean.exe" id="dl" rel="noopener">PulseClean’i indir</a>
+    </div>
+  </main>
+
+  <footer><span>© 2026 PulseClean</span><span>İletişim: <a href="mailto:merhaba@ornek.com">merhaba@ornek.com</a></span></footer>
+</div>
+
+<script>
+(function(){
+  var pct=document.getElementById('pct'),fill=document.getElementById('fill'),bar=document.getElementById('bar'),
+      state=document.getElementById('state'),freed=document.getElementById('freed'),btn=document.getElementById('clean');
+  var busy=false,cleaned=false,reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(v){pct.textContent=Math.round(v);bar.setAttribute('aria-valuenow',Math.round(v))}
+  function animate(from,to,done){
+    if(reduce){set(to);done();return}
+    var t0=null,d=1600;
+    (function step(t){
+      if(!t0)t0=t; var p=Math.min((t-t0)/d,1), e=1-Math.pow(1-p,3);
+      set(from+(to-from)*e);
+      if(p<1)requestAnimationFrame(step); else done();
+    })(performance.now());
+  }
+  btn.addEventListener('click',function(){
+    if(busy)return; busy=true;
+    if(!cleaned){
+      state.textContent='Temizleniyor…'; btn.textContent='Temizleniyor…';
+      fill.style.width='41%'; fill.classList.add('ok');
+      animate(87,41,function(){
+        state.textContent='Bitti. Bilgisayarın rahatladı.'; freed.textContent='3,7 GB boşaldı (örnek)';
+        btn.textContent='Tekrar dene'; cleaned=true; busy=false;
+      });
+    } else {
+      fill.classList.remove('ok'); fill.style.width='87%'; set(87);
+      state.textContent='Bilgisayarın şu an yavaşlamış olabilir.'; freed.textContent='Örnek gösterim';
+      btn.textContent='RAM’i temizle'; cleaned=false; busy=false;
+    }
+  });
+})();
+</script>
+</body>
+</html>
